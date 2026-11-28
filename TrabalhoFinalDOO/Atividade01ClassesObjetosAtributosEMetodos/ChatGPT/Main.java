@@ -10,6 +10,7 @@ public class Main {
         System.out.println("=== MÚSICAS CADASTRADAS ===");
 
         musica1.exibirInformacoes();
+        musica2.exibirInformacoes();
         musica3.exibirInformacoes();
 
         System.out.println("=== CURTINDO MÚSICAS ===");
