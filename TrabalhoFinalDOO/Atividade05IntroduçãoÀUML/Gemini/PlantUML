@@ -1,0 +1,33 @@
+@startuml
+class Livro {
+    - titulo : String
+    - autor : String
+    - isbn : String
+    - anoPublicacao : int
+    + Livro(titulo : String, autor : String, isbn : String, anoPublicacao : int)
+    + exibirInformacoes() : void
+    + getTitulo() : String
+    + setTitulo(titulo : String) : void
+    + getAutor() : String
+    + setAutor(autor : String) : void
+    + getIsbn() : String
+    + setIsbn(isbn : String) : void
+    + getAnoPublicacao() : int
+    + setAnoPublicacao(anoPublicacao : int) : void
+}
+
+class Biblioteca {
+    - nome : String
+    - livros : ArrayList<Livro>
+    + Biblioteca(nome : String)
+    + cadastrarLivro(livro : Livro) : void
+    + consultarLivroPorTitulo(titulo : String) : Livro
+    + consultarLivroPorIsbn(isbn : String) : Livro
+    + listarLivros() : void
+    + getNome() : String
+    + setNome(nome : String) : void
+    + getLivros() : ArrayList<Livro>
+}
+
+Biblioteca "1" o-- "0..*" Livro : possui
+@enduml

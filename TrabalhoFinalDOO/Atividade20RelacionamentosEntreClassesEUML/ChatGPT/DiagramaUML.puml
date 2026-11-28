@@ -1,0 +1,42 @@
+@startuml
+
+class Estacionamento {
+    - nome: String
+    - endereco: String
+    - vagas: ArrayList<Vaga>
+    + Estacionamento(nome: String, endereco: String)
+    + cadastrarVaga(vaga: Vaga): void
+    + registrarEntrada(veiculo: Veiculo, numeroVaga: int): boolean
+    + registrarSaida(placa: String): boolean
+    + consultarVagasDisponiveis(): void
+    + listarVeiculosEstacionados(): void
+}
+
+class Vaga {
+    - numero: int
+    - tipo: String
+    - ocupada: boolean
+    - veiculo: Veiculo
+    + Vaga(numero: int, tipo: String)
+    + ocupar(veiculo: Veiculo): boolean
+    + liberar(): void
+    + estaDisponivel(): boolean
+    + getNumero(): int
+    + getVeiculo(): Veiculo
+    + getTipo(): String
+}
+
+class Veiculo {
+    - placa: String
+    - modelo: String
+    - proprietario: String
+    + Veiculo(placa: String, modelo: String, proprietario: String)
+    + getPlaca(): String
+    + getModelo(): String
+    + getProprietario(): String
+}
+
+Estacionamento "1" *-- "0..*" Vaga
+Vaga "0..1" -- "0..1" Veiculo
+
+@enduml
